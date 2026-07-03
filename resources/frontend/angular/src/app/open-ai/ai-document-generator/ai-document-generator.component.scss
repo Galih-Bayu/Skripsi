@@ -1,0 +1,106 @@
+/* ==========================================================================
+   MODERN AI DOCUMENT GENERATOR STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Hero Header Card */
+.modern-page-header {
+  border: none !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.3s ease;
+}
+
+.page-title-modern {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  letter-spacing: -0.025em;
+}
+
+/* Modern AI Card */
+.modern-ai-card {
+  border: none !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+}
+
+/* Section Headings */
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.section-icon {
+  color: #6366f1;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* CKEditor Wrapper Customization */
+::ng-deep .ck-editor__editable_inline {
+  min-height: 55vh;
+  max-height: 55vh;
+  overflow-y: auto;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 0 0 12px 12px !important;
+  padding: 1.25rem !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #ffffff;
+}
+
+::ng-deep .ck.ck-toolbar {
+  border: 1.5px solid #e2e8f0 !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #f8fafc !important;
+  padding: 0.5rem !important;
+}
+
+/* Buttons matching Add Document Indigo Style */
+.modern-btn-primary {
+  height: 44px !important;
+  padding: 0 20px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  border: none !important;
+  box-shadow: 0 6px 15px -3px rgba(99, 102, 241, 0.35) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+  box-shadow: 0 10px 20px -3px rgba(99, 102, 241, 0.5) !important;
+  color: #ffffff !important;
+}
+
+/* Loading Spinner Overlay */
+.spinner-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+  color: #6366f1 !important;
+}

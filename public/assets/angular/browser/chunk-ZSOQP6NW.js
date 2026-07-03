@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-EDFYBFRY.js";var s=class extends t{constructor(){super(...arguments),this.id="",this.createdBy="",this.categoryId="",this.location="",this.deletedBy="",this.clientId="",this.operation="",this.statusId="",this.documentId=""}};var i=class{constructor(){this.totalCount=0,this.pageSize=0,this.skip=0,this.totalPages=0}};export{s as a,i as b};

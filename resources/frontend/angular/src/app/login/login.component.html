@@ -1,0 +1,61 @@
+<div class="login-wrapper" [dir]="direction" [ngStyle]="bannerImage ? {'background-image': 'url(' + bannerImage + ')'} : {}">
+  <div class="login-overlay"></div>
+  
+  <!-- Ambient floating glow circles for modern design aesthetic -->
+  <div class="glow-circle circle-1"></div>
+  <div class="glow-circle circle-2"></div>
+
+  <div class="container d-flex align-items-center justify-content-center min-vh-100 position-relative z-index-2">
+    <div class="login-card">
+      <div class="card-header-section text-center">
+        <div class="logo-container mb-4">
+          <img *ngIf="logoImage" [src]="logoImage" alt="Logo" class="login-logo">
+          <img *ngIf="!logoImage" src="assets/images/logo.png" alt="Logo" class="login-logo">
+        </div>
+        <h2 class="welcome-title">LOGIN</h2>
+      </div>
+
+      <form [formGroup]="loginFormGroup" (submit)="onLoginSubmit()" class="login-form mt-4">
+        <!-- Email Input -->
+        <div class="form-group mb-4">
+          <label class="form-label d-flex align-items-center">
+            <i class="feather-user me-2"></i> {{'EMAIL' | translate}}
+          </label>
+          <div class="input-wrapper">
+            <input formControlName="userName" class="form-control custom-input" type="text" placeholder="Enter your email">
+          </div>
+          <div class="error-msg" *ngIf="loginFormGroup.get('userName').touched && loginFormGroup.get('userName')?.hasError('required')">
+            <i class="feather-alert-circle"></i> Email is required
+          </div>
+          <div class="error-msg" *ngIf="loginFormGroup.get('userName').touched && loginFormGroup.get('userName')?.hasError('email')">
+            <i class="feather-alert-circle"></i> Please enter valid email
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label mb-0 d-flex align-items-center">
+              <i class="feather-lock me-2"></i> {{'PASSWORD' | translate}}
+            </label>
+            <a class="forgot-link" [routerLink]="['/forgot-password']">Forgot Password?</a>
+          </div>
+          <div class="input-wrapper">
+            <input formControlName="password" class="form-control custom-input" type="password" placeholder="••••••••">
+          </div>
+          <div class="error-msg" *ngIf="loginFormGroup.get('password').touched && loginFormGroup.get('password')?.hasError('required')">
+            <i class="feather-alert-circle"></i> Password is required
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 pt-2">
+          <button mat-flat-button color="primary" class="modern-submit-btn" type="submit">
+            <span>{{'LOGIN' | translate}}</span>
+            <i class="feather-arrow-right ms-2"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

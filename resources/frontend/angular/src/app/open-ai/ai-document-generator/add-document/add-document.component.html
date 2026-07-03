@@ -1,0 +1,115 @@
+<div class="modern-dialog-header">
+  <div class="d-flex align-items-center">
+    <i-feather name="file-plus" class="me-2 text-primary" style="width: 24px; height: 24px;"></i-feather>
+    <h4 class="dialog-title-text mb-0">{{'ADD_DOCUMENT' | translate}}</h4>
+    <app-page-help-text code="ADD_DOCUMENT" class="ms-2"></app-page-help-text>
+  </div>
+  <button type="button" class="modern-close-btn" (click)="onDocumentCancel()">
+    <i-feather name="x" style="width: 18px; height: 18px;"></i-feather>
+  </button>
+</div>
+
+<mat-dialog-content class="p-4">
+  <form [formGroup]="documentForm">
+    <div class="row g-4">
+      
+      <!-- Document Name -->
+      <div class="col-md-6">
+        <label class="form-label modern-label">{{'NAME' | translate}} <span class="text-danger">*</span></label>
+        <input formControlName="name" class="form-control modern-input" placeholder="Enter document name..." type="text">
+        <div *ngIf="documentForm.get('name').touched && documentForm.get('name').errors" class="mt-1">
+          <div class="text-danger font-12" *ngIf="documentForm.get('name').errors?.['required']">
+            {{'NAME_IS_REQUIRED' | translate}}
+          </div>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="col-md-6">
+        <label class="form-label modern-label">{{'CATEGORY' | translate}} <span class="text-danger">*</span></label>
+        <ng-select class="modern-ng-select" formControlName="categoryId" placeholder="{{'CATEGORY' | translate}}">
+          <ng-option *ngFor="let category of categoryStore.categories()" [value]="category.id">
+            <div class="country-item" [ngStyle]="this.direction === 'rtl'? {'margin-right.px': category.deafLevel* 20} : {'margin-left.px': category.deafLevel* 20}">
+              <div *ngIf="!category.parentId">
+                <b>{{category.name}}</b>
+              </div>
+              <div *ngIf="category.parentId">
+                {{category.name}}
+              </div>
+            </div>
+          </ng-option>
+        </ng-select>
+        <div class="text-danger font-12 mt-1" *ngIf="documentForm.get('categoryId').touched && documentForm.get('categoryId').hasError('required')">
+          {{'CATEGORY_IS_REQUIRED' | translate}}
+        </div>
+      </div>
+
+      <!-- Storage Location -->
+      <div class="col-md-4">
+        <label class="form-label modern-label">{{ "STORAGE" | translate }}</label>
+        <ng-select class="modern-ng-select" formControlName="location" [clearable]="false">
+          <ng-option [value]="'local'">{{"LOCAL" | translate }}</ng-option>
+          <ng-option *ngIf="isS3Supported" [value]="'s3'">{{"S3" | translate }}</ng-option>
+        </ng-select>
+      </div>
+
+      <!-- Client -->
+      <div class="col-md-4">
+        <label class="form-label modern-label">{{ 'CLIENT' | translate }}</label>
+        <ng-select class="modern-ng-select" formControlName="clientId" placeholder="{{'CLIENT' | translate}}">
+          <ng-option *ngFor="let client of clientStore.clients()" [value]="client.id">
+            <span>{{ client.companyName }}</span>
+          </ng-option>
+        </ng-select>
+      </div>
+
+      <!-- Document Status -->
+      <div class="col-md-4">
+        <label class="form-label modern-label">{{ 'DOCUMENT_STATUS' | translate }}</label>
+        <ng-select class="modern-ng-select" formControlName="statusId" [searchable]="true" placeholder="{{ 'NONE' | translate }}">
+          <ng-option *ngFor="let documentStatus of documentstatusStore.statusList()" [value]="documentStatus.id">
+            <span [ngStyle]="{'color': documentStatus?.colorCode}">{{ documentStatus.name }}</span>
+          </ng-option>
+        </ng-select>
+      </div>
+
+      <!-- Meta Tags -->
+      <div class="col-md-12">
+        <label class="form-label modern-label mb-2 d-block">{{'META_TAGS' | translate}}</label>
+        <div class="row g-2 mb-2" formArrayName="documentMetaTags" *ngFor="let documentmetatag of documentMetaTagsArray.controls; let i=index">
+          <ng-container [formGroupName]="i">
+            <div class="col">
+              <input (change)="onMetatagChange($event,i)" formControlName="metatag" class="form-control modern-input" placeholder="Enter meta tag..." type="text">
+            </div>
+            <div class="col-auto">
+              <button *ngIf="i==0" (click)="onAddAnotherMetaTag()" class="modern-add-tag-btn" type="button" title="Add Meta Tag">
+                <i-feather name="plus" style="width: 18px; height: 18px;"></i-feather>
+              </button>
+              <button *ngIf="i!=0" (click)="onDeleteMetaTag(i)" class="modern-del-tag-btn" type="button" title="Delete Meta Tag">
+                <i-feather name="trash-2" style="width: 18px; height: 18px;"></i-feather>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="col-md-12">
+        <label class="form-label modern-label">{{'DESCRIPTION' | translate}}</label>
+        <textarea formControlName="description" rows="3" class="form-control modern-textarea" placeholder="Add optional document description or notes..."></textarea>
+      </div>
+
+    </div>
+  </form>
+</mat-dialog-content>
+
+<!-- Dialog Footer -->
+<div class="d-flex align-items-center justify-content-end gap-2 p-4 pt-3 border-top bg-light rounded-bottom">
+  <button type="button" class="btn modern-btn-secondary" (click)="onDocumentCancel()">
+    {{'CANCEL' | translate}}
+  </button>
+  <button type="button" class="btn modern-btn-primary d-flex align-items-center" (click)="saveDocument()" cdkFocusInitial>
+    <i-feather name="save" class="me-2" style="width: 18px; height: 18px;"></i-feather>
+    <span>{{'SAVE' | translate}}</span>
+  </button>
+</div>

@@ -1,0 +1,129 @@
+<div class="card modern-ai-card mb-4">
+  <div class="card-body p-4 p-md-5">
+    <form [formGroup]="aiPromtForm">
+      
+      <!-- Template Selection -->
+      <div class="mb-4">
+        <label class="form-label modern-label">{{ 'SELECT_AI_PROMPT_TEMPLATE' | translate }}</label>
+        <mat-select panelClass="mat-select-control" class="form-control" formControlName="aIPromptTemplateId"
+          placeholder="{{ 'SELECT_AI_PROMPT_TEMPLATE' | translate }}"
+          (selectionChange)="onAiPromptTemplateChange($event)">
+          <mat-option [value]="">-- {{ "NONE" | translate }} --</mat-option>
+          <mat-option *ngFor="let aiPromptTemplate of aiPromptTemplates" [value]="aiPromptTemplate.id">
+            {{ aiPromptTemplate.name }}
+          </mat-option>
+        </mat-select>
+      </div>
+
+      <!-- Dynamic Keyword Variables -->
+      <div formArrayName="keywords" *ngIf="keywords.controls.length > 0">
+        <div class="p-3 mb-4 rounded-3 bg-light border">
+          <label class="form-label modern-label text-primary d-flex align-items-center mb-3">
+            <i-feather name="edit-3" class="me-2" style="width: 16px; height: 16px;"></i-feather>
+            Template Parameters
+          </label>
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let keyword of keywords.controls; let i = index">
+              <ng-container [formGroupName]="i">
+                <label class="form-label modern-label text-dark">{{ keyword.get('keyword').value | titlecase }}</label>
+                <input formControlName="keywordValue" (input)="onInputChange(i, $event)" class="form-control modern-input" placeholder="Enter {{ keyword.get('keyword').value }}..." />
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Input -->
+      <div class="mb-4">
+        <label class="form-label modern-label d-flex align-items-center justify-content-between">
+          <span>{{ 'PROMPT_INPUT' | translate }} <span class="text-danger">*</span></span>
+          <span class="text-danger font-12 fw-normal">{{ 'REPLACE_WORD' | translate }}</span>
+        </label>
+        <textarea formControlName="promptInput" rows="5" class="form-control modern-textarea" placeholder="Describe the document content..."></textarea>
+        
+        <div *ngIf="aiPromtForm.get('promptInput')?.dirty && aiPromtForm.get('promptInput').touched" class="mt-1">
+          <div class="text-danger font-12" *ngIf="aiPromtForm.get('promptInput').hasError('required')">
+            {{ 'REPLACE_WORD' | translate }}
+          </div>
+        </div>
+        <div *ngIf="aiPromtForm.get('promptInput').touched" class="mt-1">
+          <div class="text-danger font-12" *ngIf="aiPromtForm.get('promptInput').hasError('keywordExists')">
+            {{ 'REPLACE_WORD' | translate }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Language & Maximum Length -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-7">
+          <label class="form-label modern-label">{{ 'AI_LANGUAGE' | translate }}</label>
+          <mat-select panelClass="mat-select-control" class="form-control" formControlName="language" placeholder="{{ 'SELECT_LANGUAGE' | translate }}">
+            <mat-option value="en-US">English (USA)</mat-option>
+            <mat-option value="en-GB">English (UK)</mat-option>
+            <mat-option value="id-ID">Indonesian (Indonesia)</mat-option>
+            <mat-option value="ar-AE">Arabic</mat-option>
+            <mat-option value="cmn-CN">Chinese (Mandarin)</mat-option>
+            <mat-option value="fr-FR">French (France)</mat-option>
+            <mat-option value="de-DE">German (Germany)</mat-option>
+            <mat-option value="ja-JP">Japanese (Japan)</mat-option>
+            <mat-option value="ko-KR">Korean (South Korea)</mat-option>
+            <mat-option value="ms-MY">Malay (Malaysia)</mat-option>
+            <mat-option value="ru-RU">Russian (Russia)</mat-option>
+            <mat-option value="es-ES">Spanish (Spain)</mat-option>
+          </mat-select>
+        </div>
+        <div class="col-sm-5">
+          <label class="form-label modern-label">{{ 'MAXIMUM_LENGTH' | translate }}</label>
+          <input formControlName="maximumLength" class="form-control modern-input" type="number" />
+        </div>
+      </div>
+
+      <!-- Creativity & Tone of Voice -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6">
+          <label class="form-label modern-label">{{ 'CREATIVITY' | translate }}</label>
+          <mat-select panelClass="mat-select-control" class="form-control" formControlName="creativity" placeholder="{{ 'CREATIVITY' | translate }}">
+            <mat-option value="0.25">Economic</mat-option>
+            <mat-option value="0.5">Average</mat-option>
+            <mat-option value="0.75">Good</mat-option>
+            <mat-option value="1">Premium</mat-option>
+          </mat-select>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label modern-label">{{ 'TONE_OF_VOICE' | translate }}</label>
+          <mat-select panelClass="mat-select-control" class="form-control" formControlName="toneOfVoice" placeholder="{{ 'TONE_OF_VOICE' | translate }}">
+            <mat-option value="Professional" selected="">Professional</mat-option>
+            <mat-option value="Formal">Formal</mat-option>
+            <mat-option value="Casual">Casual</mat-option>
+            <mat-option value="Excited">Excited</mat-option>
+            <mat-option value="Witty">Witty</mat-option>
+            <mat-option value="Bold">Bold</mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <!-- Model Selection -->
+      <div class="mb-4">
+        <label class="form-label modern-label">{{ 'SELECT_MODEL' | translate }}</label>
+        <mat-select panelClass="mat-select-control" class="form-control" formControlName="selectedModel" placeholder="{{ 'SELECT_AI_MODEL' | translate }}">
+          <mat-option value="llama-3.3-70b-versatile">
+            Groq Llama 3.3 70B Versatile
+          </mat-option>
+          <mat-option value="llama-3.1-8b-instant">
+            Groq Llama 3.1 8B Instant
+          </mat-option>
+          <mat-option value="mixtral-8x7b-32768">
+            Groq Mixtral 8x7B 32K
+          </mat-option>
+        </mat-select>
+      </div>
+
+      <div class="pt-2">
+        <button type="button" class="btn modern-btn-primary w-100 d-flex align-items-center justify-content-center py-2" (click)="generate()" cdkFocusInitial>
+          <span>{{ "GENERATE" | translate }}</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
