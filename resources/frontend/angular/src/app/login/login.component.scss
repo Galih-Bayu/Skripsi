@@ -1,0 +1,226 @@
+/* ==========================================================================
+   MODERN CENTERED LOGIN PAGE STYLING (THEME 2026)
+   ========================================================================== */
+
+.login-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 10% 20%, rgb(15, 23, 42) 0%, rgb(30, 41, 59) 90%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+/* Glowing Ambient Floating Orbs */
+.glow-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  opacity: 0.45;
+  animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.circle-1 {
+  width: 450px;
+  height: 450px;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  top: -100px;
+  left: -100px;
+}
+
+.circle-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  bottom: -80px;
+  right: -80px;
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+
+.z-index-2 {
+  z-index: 2;
+}
+
+/* Centered Glassmorphism Card */
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  padding: 42px 38px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 20px auto;
+
+  &:hover {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Logo & Title Section */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .login-logo {
+    max-height: 56px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+  }
+}
+
+.welcome-title {
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* Form Controls */
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.custom-input {
+  height: 52px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  padding: 0 18px !important;
+  font-size: 14.5px !important;
+  color: #1e293b !important;
+  background: #f8fafc !important;
+  transition: all 0.25s ease !important;
+
+  &:focus {
+    background: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+    outline: none !important;
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+}
+
+.error-msg {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+
+  i {
+    margin-right: 4px;
+  }
+}
+
+.forgot-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+  }
+}
+
+/* Modern Submit Button */
+.modern-submit-btn {
+  width: 100% !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  border: none !important;
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.45) !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6) !important;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Security Footer Pill */
+.security-badge {
+  border-top: 1px dashed #e2e8f0;
+
+  .badge-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #64748b;
+    background: #f1f5f9;
+    border-radius: 50px;
+    letter-spacing: 0.2px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .login-card {
+    padding: 30px 22px;
+    border-radius: 20px;
+    margin: 15px;
+  }
+
+  .welcome-title {
+    font-size: 21px;
+  }
+}

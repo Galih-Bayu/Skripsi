@@ -1,0 +1,135 @@
+/* ==========================================================================
+   MODERN ADD DOCUMENT FORM STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Hero Header Card */
+.modern-page-header {
+  border: none !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.3s ease;
+}
+
+.page-title-modern {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  letter-spacing: -0.025em;
+}
+
+/* Modern Form Card */
+.modern-form-card {
+  border: none !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+}
+
+/* Section Headings */
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.section-icon {
+  color: #6366f1;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.modern-divider {
+  border-top: 1px dashed #cbd5e1;
+  opacity: 0.8;
+}
+
+/* Form Labels & Inputs */
+.modern-label {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modern-input,
+.modern-file-input,
+.modern-textarea {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1rem !important;
+  font-size: 0.925rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-input:focus,
+.modern-file-input:focus,
+.modern-textarea:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12) !important;
+  outline: none !important;
+}
+
+/* Share Boxes */
+.share-box {
+  background: #f8fafc;
+  border-color: #e2e8f0 !important;
+  transition: all 0.3s ease;
+}
+
+.share-box:hover {
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+  border-color: #cbd5e1 !important;
+}
+
+/* Buttons */
+.modern-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.925rem !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
+}
+
+.modern-btn-secondary {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1.5rem !important;
+  font-weight: 600 !important;
+  font-size: 0.925rem !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-secondary:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+  transform: translateY(-2px);
+}
+
+.font-12 { font-size: 12px; }
+.font-13 { font-size: 13px; }
