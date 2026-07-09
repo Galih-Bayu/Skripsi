@@ -1,0 +1,99 @@
+/* ==========================================================================
+   MODERN DOCUMENT PERMISSIONS TAB STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Buttons */
+.modern-btn-primary {
+  height: 40px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modern-btn-indigo {
+  height: 40px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-indigo:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modern-btn-danger-sm {
+  height: 32px !important;
+  padding: 0 0.85rem !important;
+  border-radius: 8px !important;
+  background: #fee2e2 !important;
+  color: #ef4444 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  border: 1px solid #fecaca !important;
+  transition: all 0.2s ease !important;
+}
+
+.modern-btn-danger-sm:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+/* Modern Table */
+.modern-table-container {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table th.mat-header-cell {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 1rem 1.25rem !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.modern-table td.mat-cell {
+  padding: 1rem 1.25rem !important;
+  color: #334155 !important;
+  font-size: 0.9rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  vertical-align: middle !important;
+}
+
+.modern-table tr.mat-row:hover {
+  background-color: #f8fafc !important;
+}

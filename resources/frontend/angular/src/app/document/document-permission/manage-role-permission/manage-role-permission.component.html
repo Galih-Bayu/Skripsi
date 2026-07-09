@@ -1,63 +1,63 @@
-<div class="d-flex">
-  <span mat-dialog-title class="page-title">{{ "ROLE_PERMISSION" | translate }}
-  </span>
-  <button mat-icon-button class="close-button ms-auto" (click)="closeDialog()">
-    <mat-icon class="close-icon" color="warn">close</mat-icon>
+<div class="modern-dialog-header">
+  <div class="d-flex align-items-center">
+    <i-feather name="shield" class="me-2 text-primary" style="width: 24px; height: 24px;"></i-feather>
+    <h4 class="dialog-title-text mb-0">{{ "ROLE_PERMISSION" | translate }}</h4>
+    <app-page-help-text code="ROLE_PERMISSION" class="ms-2"></app-page-help-text>
+  </div>
+  <button type="button" class="modern-close-btn" (click)="closeDialog()">
+    <i-feather name="x" style="width: 18px; height: 18px;"></i-feather>
   </button>
 </div>
-<div mat-dialog-content [formGroup]="permissionForm">
-  <div class="row">
-    <div class=" col-md-12">
-      <label>{{'ROLES' | translate}}</label>
-      <ng-select [multiple]="true" formControlName="selectedRoles">
+
+<mat-dialog-content class="p-4" [formGroup]="permissionForm">
+  <div class="row g-4">
+    <div class="col-md-12">
+      <label class="form-label modern-label">{{'ROLES' | translate}}</label>
+      <ng-select class="modern-ng-select" [multiple]="true" formControlName="selectedRoles" placeholder="{{'ROLES' | translate}}">
         <ng-option *ngFor="let role of data.roles" [value]="role">{{role.name}}</ng-option>
       </ng-select>
     </div>
-  </div>
-  <div class="col-md-12 row">
-    <mat-checkbox (change)="timeBoundChange($event)" color="primary" formControlName="isTimeBound">
-      {{'SPACIFY_THE_PERIOD' | translate}}</mat-checkbox>
-  </div>
-  <div class="row" *ngIf="permissionForm.get('isTimeBound').value">
-    <div class="col-md-6">
-      <input [min]="minDate" class="form-control" placeholder="{{'CHOOSE_A_START_DATE' | translate}}"
-        formControlName="startDate" [owlDateTimeTrigger]="date1" [owlDateTime]="date1">
-      <owl-date-time #date1></owl-date-time>
-      <div class="row">
-        <div class="col-md-12 m-t-10 m-b-10">
-          <mat-error
-            *ngIf="permissionForm.get('startDate').touched && permissionForm.get('startDate').hasError('required')">
-            {{'START_DATE_IS_REQURED' | translate}}
-          </mat-error>
+    <div class="col-md-12">
+      <mat-checkbox (change)="timeBoundChange($event)" color="primary" formControlName="isTimeBound">
+        <span class="font-weight-600 text-dark">{{'SPACIFY_THE_PERIOD' | translate}}</span>
+      </mat-checkbox>
+    </div>
+    <div class="row g-3 mt-1" *ngIf="permissionForm.get('isTimeBound').value">
+      <div class="col-md-6">
+        <label class="form-label modern-label">{{'START_DATE' | translate}} <span class="text-danger">*</span></label>
+        <input [min]="minDate" class="form-control modern-input" placeholder="{{'CHOOSE_A_START_DATE' | translate}}"
+          formControlName="startDate" [owlDateTimeTrigger]="date1" [owlDateTime]="date1">
+        <owl-date-time #date1></owl-date-time>
+        <div class="mt-1" *ngIf="permissionForm.get('startDate').touched && permissionForm.get('startDate').hasError('required')">
+          <div class="text-danger font-12">{{'START_DATE_IS_REQURED' | translate}}</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label modern-label">{{'END_DATE' | translate}} <span class="text-danger">*</span></label>
+        <input [min]="permissionForm.get('startDate').value" class="form-control modern-input"
+          placeholder="{{'CHOOSE_A_END_DATE' | translate}}" formControlName="endDate" [owlDateTimeTrigger]="date2"
+          [owlDateTime]="date2">
+        <owl-date-time #date2></owl-date-time>
+        <div class="mt-1" *ngIf="permissionForm.get('endDate').touched && permissionForm.get('endDate').hasError('required')">
+          <div class="text-danger font-12">{{'END_DATE_IS_REQURED' | translate}}</div>
         </div>
       </div>
     </div>
-    <div class="col-md-6">
-      <input [min]="permissionForm.get('startDate').value" class="form-control"
-        placeholder="{{'CHOOSE_A_END_DATE' | translate}}" formControlName="endDate" [owlDateTimeTrigger]="date2"
-        [owlDateTime]="date2">
-      <owl-date-time #date2></owl-date-time>
-      <div class="row">
-        <div class="col-md-12 m-t-10 m-b-10">
-          <mat-error
-            *ngIf="permissionForm.get('startDate').touched && permissionForm.get('endDate').hasError('required')">
-            {{'END_DATE_IS_REQURED' | translate}}
-          </mat-error>
-        </div>
-      </div>
+    <div class="col-md-12">
+      <mat-checkbox color="primary" formControlName="isAllowDownload">
+        <span class="font-weight-600 text-dark">{{'ALLOW_DOWNLOAD' | translate}}</span>
+      </mat-checkbox>
     </div>
   </div>
-  <div class="col-md-12 row">
-    <mat-checkbox color="primary" formControlName="isAllowDownload">{{'ALLOW_DOWNLOAD' | translate}}</mat-checkbox>
-  </div>
-</div>
-<div mat-dialog-actions>
-  <button class="btn btn-success btn-sm m-r-10" (click)="saveDocumentRolePermission()" cdkFocusInitial>
-    <i-feather name="save" class="small-icon"></i-feather>
-    {{'SAVE' | translate}}
-  </button>
-  <button class="btn btn-danger btn-sm" (click)="onNoClick()">
-    <i-feather name="x-circle" class="small-icon"></i-feather>
+</mat-dialog-content>
+
+<!-- Dialog Footer -->
+<div class="d-flex align-items-center justify-content-end gap-2 p-4 pt-3 border-top bg-light rounded-bottom">
+  <button type="button" class="btn modern-btn-secondary" (click)="onNoClick()">
     {{'CANCEL' | translate}}
+  </button>
+  <button type="button" class="btn modern-btn-primary d-flex align-items-center" (click)="saveDocumentRolePermission()" cdkFocusInitial>
+    <i-feather name="save" class="me-2" style="width: 18px; height: 18px;"></i-feather>
+    <span>{{'SAVE' | translate}}</span>
   </button>
 </div>

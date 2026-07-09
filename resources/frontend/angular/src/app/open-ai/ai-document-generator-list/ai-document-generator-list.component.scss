@@ -1,0 +1,188 @@
+/* ==========================================================================
+   MODERN AI DOCUMENTS DASHBOARD STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Page Header Hero Card */
+.modern-page-header {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+  &:hover {
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.06) !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .page-title-modern {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -0.5px;
+    margin: 0;
+  }
+}
+
+/* Primary Action Button (Indigo Gradient) */
+.modern-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 0 20px !important;
+  height: 42px;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3) !important;
+  transition: all 0.25s ease !important;
+
+  &:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45) !important;
+    color: #ffffff !important;
+  }
+
+  &:active {
+    transform: translateY(0) !important;
+  }
+}
+
+/* Filter Card & Search Input */
+.modern-filter-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    color: #94a3b8;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .modern-input {
+    height: 44px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    padding-left: 48px !important;
+    padding-right: 16px !important;
+    font-size: 14px !important;
+    color: #334155 !important;
+    background-color: #f8fafc !important;
+    transition: all 0.2s ease !important;
+
+    &:focus {
+      background-color: #ffffff !important;
+      border-color: #6366f1 !important;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+      outline: none !important;
+    }
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+  }
+}
+
+/* Table Card Styling */
+.modern-table-card {
+  border-radius: 20px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+
+  table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+
+    th.mat-header-cell {
+      background-color: #f8fafc !important;
+      color: #475569 !important;
+      font-weight: 700 !important;
+      font-size: 12.5px !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.6px !important;
+      padding: 16px 20px !important;
+      border-bottom: 2px solid #e2e8f0 !important;
+    }
+
+    td.mat-cell {
+      padding: 16px 20px !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+      color: #334155 !important;
+      font-size: 14px !important;
+      vertical-align: middle !important;
+    }
+
+    tr.mat-row {
+      transition: background-color 0.2s ease !important;
+
+      &:hover {
+        background-color: #f8fafc !important;
+      }
+    }
+  }
+}
+
+/* Modern Action Buttons in Table */
+.modern-btn-action-view {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  color: #6366f1 !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25) !important;
+  }
+}
+
+.modern-btn-action-delete {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.25) !important;
+  }
+}
+
+/* Custom Badges */
+.bg-indigo-subtle {
+  background-color: #e0e7ff !important;
+}
+
+.text-indigo {
+  color: #4f46e5 !important;
+}
+
+.border-indigo-subtle {
+  border-color: #c7d2fe !important;
+}

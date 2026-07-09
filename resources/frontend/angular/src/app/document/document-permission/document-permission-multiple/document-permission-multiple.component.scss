@@ -1,0 +1,135 @@
+/* ==========================================================================
+   MODERN SHARE MULTIPLE DOCUMENTS DIALOG STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Modal Header */
+.modern-dialog-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1.5px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-title-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.modern-close-btn {
+  background: #e2e8f0;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.modern-close-btn:hover {
+  background: #f1f5f9;
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* Document Badges */
+.modern-doc-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e0e7ff;
+  color: #4338ca;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #c7d2fe;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Form Labels & Inputs */
+.modern-label {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modern-input {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.925rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  transition: all 0.25s ease !important;
+  width: 100%;
+}
+
+.modern-input:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12) !important;
+  outline: none !important;
+}
+
+::ng-deep .ng-select.modern-ng-select .ng-select-container {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  background-color: #f8fafc !important;
+  min-height: 42px !important;
+  transition: all 0.25s ease !important;
+}
+
+::ng-deep .ng-select.modern-ng-select.ng-select-focused .ng-select-container {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12) !important;
+}
+
+/* Buttons */
+.modern-btn-primary {
+  height: 42px !important;
+  padding: 0 1.5rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.925rem !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.modern-btn-secondary {
+  height: 42px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 0.925rem !important;
+  border: none !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-secondary:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}

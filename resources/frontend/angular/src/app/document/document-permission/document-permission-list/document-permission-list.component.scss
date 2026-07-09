@@ -1,0 +1,201 @@
+/* ==========================================================================
+   MODERN DOCUMENT PERMISSION LIST DIALOG STYLING (THEME 2026)
+   ========================================================================== */
+
+/* Modal Header */
+.modern-dialog-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1.5px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-title-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.modern-close-btn {
+  background: #e2e8f0;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.modern-close-btn:hover {
+  background: #f1f5f9;
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* Document Info Card */
+.modern-doc-info-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.doc-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e0e7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Form Inputs */
+.modern-input {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.925rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  transition: all 0.25s ease !important;
+  width: 100%;
+}
+
+.modern-input:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12) !important;
+  outline: none !important;
+}
+
+/* Buttons */
+.modern-btn-primary {
+  height: 40px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modern-btn-indigo {
+  height: 40px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-indigo:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modern-btn-secondary {
+  height: 42px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 10px !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 0.925rem !important;
+  border: none !important;
+  transition: all 0.25s ease !important;
+}
+
+.modern-btn-secondary:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.modern-btn-danger-sm {
+  height: 32px !important;
+  padding: 0 0.85rem !important;
+  border-radius: 8px !important;
+  background: #fee2e2 !important;
+  color: #ef4444 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  border: 1px solid #fecaca !important;
+  transition: all 0.2s ease !important;
+}
+
+.modern-btn-danger-sm:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+/* Modern Table */
+.modern-table-container {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table th.mat-header-cell {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 1rem 1.25rem !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.modern-table td.mat-cell {
+  padding: 1rem 1.25rem !important;
+  color: #334155 !important;
+  font-size: 0.9rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  vertical-align: middle !important;
+}
+
+.modern-table tr.mat-row:hover {
+  background-color: #f8fafc !important;
+}
+
+@media (min-width: 768px) {
+  .border-start-md {
+    border-left: 1.5px solid #e2e8f0 !important;
+  }
+}
