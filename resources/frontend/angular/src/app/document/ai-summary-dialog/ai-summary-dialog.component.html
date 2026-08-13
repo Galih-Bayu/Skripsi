@@ -1,0 +1,83 @@
+<div class="ai-summary-dialog-container">
+  <div class="ai-dialog-header d-flex align-items-center justify-content-between p-4">
+    <div class="d-flex align-items-center">
+      <div class="ai-icon-box me-3 d-flex align-items-center justify-content-center">
+        <mat-icon class="ai-sparkle-icon">auto_awesome</mat-icon>
+      </div>
+      <div>
+        <h4 class="mb-1 fw-bold text-white d-flex align-items-center">
+          AI Executive Summarizer
+          <span class="badge bg-white text-primary ms-2 font-11 px-2 py-1 rounded-pill">Groq Llama 3.3</span>
+        </h4>
+        <p class="mb-0 text-white-50 font-13 text-truncate" style="max-width: 350px;">
+          Dokumen: <strong class="text-white">{{ document?.name }}</strong>
+        </p>
+      </div>
+    </div>
+    <button mat-icon-button class="text-white" (click)="close()" matTooltip="Tutup">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="ai-dialog-body p-4">
+    <div *ngIf="isLoading && !summaryText" class="loading-state text-center py-5">
+      <div class="ai-pulse-ring mb-3 mx-auto">
+        <mat-icon class="pulse-icon">auto_awesome</mat-icon>
+      </div>
+      <h6 class="fw-bold text-dark mb-1">Membaca & Menganalisis Teks Dokumen...</h6>
+      <p class="text-muted font-13 mb-3">AI sedang menyusun Ringkasan Eksekutif, Poin Utama, dan Klausul Penting.</p>
+      <div class="progress ai-progress mx-auto" style="max-width: 280px; height: 6px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 100%"></div>
+      </div>
+    </div>
+
+    <div *ngIf="summaryText || (!isLoading && !summaryText)" class="summary-content-wrapper">
+      <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+        <span class="font-12 fw-bold text-uppercase text-muted d-flex align-items-center">
+          <mat-icon class="me-1" style="font-size: 16px; width: 16px; height: 16px;">bolt</mat-icon>
+          Live AI Output
+          <span *ngIf="isLoading" class="ms-2 badge bg-soft-primary text-primary font-11 d-inline-flex align-items-center">
+            <span class="spinner-grow spinner-grow-sm me-1" role="status"></span> Streaming...
+          </span>
+        </span>
+        <div class="action-buttons d-flex gap-2">
+          <button class="btn btn-sm btn-outline-primary d-flex align-items-center" (click)="copyToClipboard()" [disabled]="!summaryText">
+            <mat-icon class="me-1" style="font-size: 16px; width: 16px; height: 16px;">content_copy</mat-icon>
+            <span>Salin</span>
+          </button>
+          <button class="btn btn-sm btn-outline-success d-flex align-items-center" (click)="downloadAsNote()" [disabled]="!summaryText">
+            <mat-icon class="me-1" style="font-size: 16px; width: 16px; height: 16px;">download</mat-icon>
+            <span>Unduh Catatan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-sections-grid d-flex flex-column gap-3">
+        <div *ngFor="let section of parsedSections; let i = index" 
+             class="summary-section-card rounded-3 p-3 border"
+             [ngClass]="section.colorTheme">
+          <div class="section-card-header d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
+            <div class="d-flex align-items-center">
+              <div class="section-icon-wrapper me-2 d-flex align-items-center justify-content-center rounded-2">
+                <mat-icon>{{ section.icon }}</mat-icon>
+              </div>
+              <h6 class="mb-0 fw-bold section-title">{{ section.title }}</h6>
+            </div>
+            <span class="badge section-badge rounded-pill font-11 px-2 py-1">{{ section.badgeText }}</span>
+          </div>
+          <div class="section-card-body font-13 text-dark" [innerHTML]="section.contentHtml"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-dialog-footer p-3 bg-light border-top d-flex align-items-center justify-content-between">
+      <button type="button" class="btn modern-btn-icon text-muted" (click)="fetchSummary()" [disabled]="isLoading">
+      <mat-icon class="me-1" style="font-size: 16px; width: 16px; height: 16px;">refresh</mat-icon>
+      <span>Buat Ulang (Regenerate)</span>
+    </button>
+    <button class="btn btn-primary px-4 d-flex align-items-center" (click)="close()">
+      <span>Selesai</span>
+    </button>
+  </div>
+</div>

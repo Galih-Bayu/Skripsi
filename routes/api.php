@@ -37,6 +37,7 @@ use App\Http\Controllers\DocumentStatusController;
 use App\Http\Controllers\DocumentWorkflowController;
 use App\Http\Controllers\FileRequestDocumentController;
 use App\Http\Controllers\OpenAIController;
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\WorkflowLogController;
 
 /*
@@ -132,6 +133,7 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('hasToken:DASHBOARD_VIEW_DASHBOARD')->group(function () {
         Route::get('/dashboard/reminders/{month}/{year}', [DashboardController::class, 'getReminders']);
         Route::get('/Dashboard/GetDocumentByCategory', [DocumentController::class, 'getDocumentsByCategoryQuery']);
+        Route::get('/Dashboard/GetContractDeadlineChart', [DocumentController::class, 'getContractDeadlineChartQuery']);
     });
 
     Route::get('/category/dropdown', [CategoryController::class, 'GetAllCategoriesForDropDown']);
@@ -442,6 +444,10 @@ Route::middleware(['auth'])->group(function () {
     Route::group(['middleware' => ['hasToken:DELETE_AI_GENERATED_DOCUMENTS']], function () {
         Route::delete('/stream-document/{id}', [OpenAIController::class, 'delete']);
     });
+
+    // AI Assistant (Executive Summarizer & Semantic RAG Q&A)
+    Route::post('/ai/document-summary', [AiAssistantController::class, 'generateDocumentSummary']);
+    Route::post('/ai/document-qa', [AiAssistantController::class, 'streamDocumentQa']);
 
     Route::middleware('hasToken:WORKFLOW_VIEW_WORKFLOW_SETTINGS')->group(function () {
         Route::get('/workflow', [WorkflowController::class, 'getAll']);

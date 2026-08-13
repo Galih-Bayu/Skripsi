@@ -1,0 +1,120 @@
+/* ==========================================================================
+   MODERN EDIT DOCUMENT DIALOG STYLING (THEME 2026)
+   ========================================================================== */
+
+.modern-edit-dialog-container {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  max-width: 800px;
+  width: 100%;
+}
+
+/* Header Gradient & Icons */
+.modern-dialog-header {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    mat-icon {
+      font-size: 26px;
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .close-btn {
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* Dialog Body & Form Controls */
+.modern-dialog-body {
+  max-height: 70vh;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+}
+
+.modern-label {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modern-input,
+.modern-textarea {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1rem !important;
+  font-size: 0.925rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  transition: all 0.25s ease !important;
+  box-shadow: none !important;
+
+  &:focus {
+    border-color: #6366f1 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12) !important;
+    outline: none !important;
+  }
+}
+
+/* Footer Buttons */
+.modern-dialog-footer {
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    border: none !important;
+    transition: all 0.25s ease !important;
+
+    &:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+    }
+  }
+
+  .btn-light {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    transition: all 0.25s ease !important;
+
+    &:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+  }
+}
+
+/* Angular Material overrides for cleaner appearance */
+::ng-deep {
+  .mat-dialog-container {
+    padding: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+}

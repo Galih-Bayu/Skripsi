@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable, BehaviorSubject, of } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { tap, catchError, delay } from 'rxjs/operators';
 import { AuthToken, UserAuth } from '../domain-classes/user-auth';
@@ -59,9 +59,11 @@ export class SecurityService {
     const authStr = this.licenseValidatorService.getAuthObject();
     const tokenStr = this.licenseValidatorService.getBearerToken();
     if (authStr && tokenStr) {
-      setTimeout(() => {
-        this.refreshToken();
-      }, 1000);
+      if (!this.clearTimeOutData && !this.isRefreshingToken) {
+        setTimeout(() => {
+          this.refreshToken();
+        }, 1000);
+      }
       return true;
     }
     return false;
@@ -74,6 +76,8 @@ export class SecurityService {
       .post<UserAuth>('auth/login', entity)
       .pipe(
         tap((resp) => {
+          this._token = null;
+          this._claims = null;
           this.tokenTime = new Date();
           const authUser = this.clonerService.deepClone<UserAuth>(resp);
           this.licenseValidatorService.setTokenUserValue(authUser);
@@ -120,7 +124,7 @@ export class SecurityService {
 
   refresh(): Observable<UserAuth | CommonError | null> {
     if (this.isRefreshingToken) {
-      return null;
+      return of(null);
     }
     this.isRefreshingToken = true;
     return this.http
@@ -128,7 +132,11 @@ export class SecurityService {
       .pipe(
         tap((resp) => {
           const authUser = this.clonerService.deepClone<UserAuth>(resp);
+          this._token = null;
+          this._claims = null;
           this.licenseValidatorService.setTokenUserValue(authUser);
+          this._token = null;
+          this._claims = null;
           // localStorage.setItem('authObj', JSON.stringify(authUser.user));
           // localStorage.setItem('bearerToken', authUser.authorisation.token);
           this.securityObject$.next(authUser.user);

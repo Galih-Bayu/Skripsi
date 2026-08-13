@@ -1,0 +1,27 @@
+<div class="w-100 h-100">
+  <div class="card h-100" style="min-height: 420px;">
+    <div class="header d-flex align-items-center justify-content-between">
+      <span class="page-title mb-0 d-flex align-items-center">{{ "HRD_CONTRACT_DEADLINE_TRACKER" | translate }}
+      </span>
+    </div>
+    <div class="body pt-4 pb-3 d-flex align-items-center justify-content-center" style="height: 330px;">
+      <div style="margin-top: 28px;">
+        <ngx-charts-bar-vertical
+          [results]="results"
+          [view]="[460, 280]"
+          [scheme]="colorScheme"
+          [customColors]="customColors"
+          [legendTitle]="'CONTRACT_EXPIRY_PERIOD' | translate"
+          [legend]="true"
+          [xAxis]="true"
+          [yAxis]="true"
+          [showXAxisLabel]="true"
+          [showYAxisLabel]="true"
+          [xAxisLabel]="'EXPIRY_TIMELINE' | translate"
+          [yAxisLabel]="'TOTAL_DOCUMENTS' | translate"
+          [roundDomains]="true">
+        </ngx-charts-bar-vertical>
+      </div>
+    </div>
+  </div>
+</div>

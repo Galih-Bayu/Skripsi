@@ -49,6 +49,7 @@
       </div>
     </div>
 
+
     <!-- Modern Table Card -->
     <div class="row">
       <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
@@ -103,6 +104,11 @@
                               (click)="onDocumentView(document)" type="button">
                               <mat-icon>visibility</mat-icon>
                               {{'VIEW' | translate}}
+                            </button>
+                            <button class="btn btn-light btn-sm" mat-menu-item
+                              (click)="openAiSummaryDialog(document)" type="button">
+                              <mat-icon>auto_awesome</mat-icon>
+                              AI Summarize
                             </button>
                             <button *hasClaim="'ALL_DOCUMENTS_EDIT_DOCUMENT'" mat-menu-item
                               class="btn btn-light btn-sm" (click)="editDocument(document)">

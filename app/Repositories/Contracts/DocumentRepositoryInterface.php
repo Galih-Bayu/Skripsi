@@ -13,6 +13,7 @@ interface DocumentRepositoryInterface extends BaseRepositoryInterface
     public function assignedDocuments($attributes);
     public function assignedDocumentsCount($attributes);
     public function getDocumentByCategory();
+    public function getContractDeadlineChart();
     public function getDocumentbyId($id);
     public function getDeepSearchDocuments($attributes);
     public function archiveDocument($id);

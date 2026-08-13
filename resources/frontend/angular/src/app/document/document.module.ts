@@ -35,6 +35,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { SharableLinkComponent } from './sharable-link/sharable-link.component';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { DocumentDeepSearchComponent } from './document-deep-search/document-deep-search.component';
+import { AiSummaryDialogComponent } from './ai-summary-dialog/ai-summary-dialog.component';
+import { AiRagChatDialogComponent } from './ai-rag-chat-dialog/ai-rag-chat-dialog.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +51,8 @@ import { DocumentDeepSearchComponent } from './document-deep-search/document-dee
     DocumentVersionHistoryComponent,
     SharableLinkComponent,
     DocumentDeepSearchComponent,
+    AiSummaryDialogComponent,
+    AiRagChatDialogComponent,
   ],
   imports: [
     CommonModule,

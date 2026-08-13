@@ -99,7 +99,8 @@ class AuthController extends Controller
 
     public function refresh()
     {
-        $userId = Auth::parseToken()->getPayload()->get('userId');
+        $payload = Auth::parseToken()->getPayload();
+        $userId = $payload->get('userId') ?? $payload->get('sub');
         $token = Auth::getToken();
         $user = $this->userRepository->findUser($userId);
         $companyProfile = $this->companyProfileRepository->getCompanyProfile();

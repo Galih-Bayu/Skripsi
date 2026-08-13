@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { DashboradService } from '../dashboard.service';
 
 @Component({
@@ -7,6 +7,7 @@ import { DashboradService } from '../dashboard.service';
   styleUrls: ['./document-by-category-chart.component.scss']
 })
 export class DocumentByCategoryChartComponent implements OnInit {
+  @Input() isFullWidth: boolean = false;
   single: any[] = [];
   view: any[] = [700, 400];
   constructor(private dashboardService: DashboradService) { }

@@ -1,0 +1,65 @@
+<div class="ai-rag-dialog-container">
+  <div class="rag-dialog-header d-flex align-items-center justify-content-between p-4">
+    <div class="d-flex align-items-center">
+      <div class="rag-icon-box me-3 d-flex align-items-center justify-content-center">
+        <mat-icon class="rag-sparkle-icon">forum</mat-icon>
+      </div>
+      <div>
+        <h4 class="mb-1 fw-bold text-white d-flex align-items-center">
+          AI RAG Document Chat
+          <span class="badge bg-white text-primary ms-2 font-11 px-2 py-1 rounded-pill">Ask Your Documents</span>
+        </h4>
+        <p class="mb-0 text-white-50 font-13 text-truncate" style="max-width: 400px;">
+          <span *ngIf="mode === 'single'">Dokumen Target: <strong class="text-white">{{ document?.name }}</strong></span>
+          <span *ngIf="mode === 'multi'">Mode: <strong class="text-white">Multi-Document Deep Search Q&A</strong></span>
+        </p>
+      </div>
+    </div>
+    <button mat-icon-button class="text-white" (click)="close()" matTooltip="Tutup">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="rag-chat-body p-4" #chatContainer>
+    <div *ngFor="let msg of chatMessages" class="chat-message-row mb-4 d-flex" [ngClass]="{'justify-content-end': msg.role === 'user', 'justify-content-start': msg.role === 'assistant'}">
+      <div *ngIf="msg.role === 'assistant'" class="avatar-assistant me-2 flex-shrink-0 d-flex align-items-center justify-content-center">
+        <mat-icon style="font-size: 20px; width: 20px; height: 20px;">auto_awesome</mat-icon>
+      </div>
+
+      <div class="message-bubble p-3 rounded-4" [ngClass]="{'bubble-user text-white': msg.role === 'user', 'bubble-assistant border': msg.role === 'assistant'}">
+        <div *ngIf="msg.role === 'assistant' && msg.isStreaming && !msg.content" class="d-flex align-items-center text-primary py-1">
+          <span class="spinner-grow spinner-grow-sm me-2" role="status"></span>
+          <span class="font-13 fw-semibold">AI sedang membaca dokumen & menelusuri jawaban...</span>
+        </div>
+        <pre *ngIf="msg.content" class="mb-0 font-13 text-wrap" style="font-family: 'Inter', sans-serif; white-space: pre-wrap; line-height: 1.6;">{{ msg.content }}</pre>
+        <div *ngIf="msg.role === 'assistant' && msg.isStreaming && msg.content" class="mt-1 d-flex align-items-center text-muted font-11">
+          <span class="spinner-grow spinner-grow-sm me-1" style="width: 8px; height: 8px;" role="status"></span> Streaming...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rag-chat-chips px-4 pt-2 pb-3 bg-light border-top">
+    <div class="font-11 fw-bold text-muted text-uppercase mb-2 d-flex align-items-center">
+      <mat-icon class="me-1" style="font-size: 14px; width: 14px; height: 14px;">lightbulb</mat-icon>
+      Saran Pertanyaan Cepat:
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button *ngFor="let chip of quickChips" class="btn btn-sm btn-chip rounded-pill px-3 py-1 font-12 text-start" (click)="onChipClick(chip)" [disabled]="isLoading">
+        {{ chip }}
+      </button>
+    </div>
+  </div>
+
+  <div class="rag-chat-footer p-3 bg-white border-top">
+    <form (ngSubmit)="sendQuestion()" class="d-flex align-items-center gap-2 m-0">
+      <input type="text" class="form-control modern-chat-input rounded-pill px-4 py-2 font-13"
+             placeholder="Tanyakan apa saja tentang isi dokumen di sini..."
+             [(ngModel)]="currentInput" name="currentInput" [disabled]="isLoading" />
+      <button type="submit" class="btn btn-primary btn-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+              style="width: 44px; height: 44px;" [disabled]="isLoading || !currentInput.trim()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </form>
+  </div>
+</div>

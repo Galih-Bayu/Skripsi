@@ -114,22 +114,9 @@
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
 }
 
-.modern-btn-secondary {
-  background: #f1f5f9 !important;
-  color: #475569 !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 10px !important;
-  padding: 0.65rem 1.5rem !important;
-  font-weight: 600 !important;
-  font-size: 0.925rem !important;
-  transition: all 0.25s ease !important;
-}
 
-.modern-btn-secondary:hover {
-  background: #e2e8f0 !important;
-  color: #1e293b !important;
-  transform: translateY(-2px);
-}
+
+
 
 .font-12 { font-size: 12px; }
 .font-13 { font-size: 13px; }

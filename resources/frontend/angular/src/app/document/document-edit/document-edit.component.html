@@ -1,90 +1,120 @@
-<div class="d-flex">
-  <span mat-dialog-title class="dialog-title">{{'EDIT_DOCUMENT' | translate}} <app-page-help-text
-      code="ADD_DOCUMENT"></app-page-help-text> </span>
-  <button mat-icon-button class="close-button" (click)="closeDialog()">
-    <mat-icon class="close-icon" color="warn">close</mat-icon>
-  </button>
-</div>
-
-<div mat-dialog-content>
-  <form [formGroup]="documentForm">
-    <div class="row">
-      <div class="col-sm-12 m-b-10">
-        <label class="form-label">{{'NAME' | translate}}</label>
-        <input formControlName="name" class="form-control" type="text">
-        <div class="text-danger"
-          *ngIf="documentForm.get('name').touched && documentForm.get('name').hasError('required')">
-          {{'NAME_IS_REQUIRED' | translate}}
-        </div>
+<div class="modern-edit-dialog-container">
+  <!-- Modern Dialog Header -->
+  <div class="modern-dialog-header d-flex align-items-center justify-content-between p-4">
+    <div class="d-flex align-items-center">
+      <div class="icon-box me-3 d-flex align-items-center justify-content-center rounded-3">
+        <mat-icon>edit_document</mat-icon>
       </div>
-      <div class="col-md-6">
-        <label class="form-label">{{'CATEGORY' | translate}}</label>
-        <ng-select formControlName="categoryId" [clearable]="false">
-          <ng-option *ngFor="let category of categoryStore.categories()" [value]="category.id">
-            <div class="country-item"
-              [ngStyle]="this.direction === 'rtl'? {'margin-right.px': category.deafLevel* 20} : {'margin-left.px': category.deafLevel* 20}">
-              <div *ngIf="!category.parentId">
-                <b> {{category.name}}</b>
-              </div>
-              <div *ngIf="category.parentId">
-                {{category.name}}
-              </div>
-            </div>
-          </ng-option>
-        </ng-select>
-        <div class="text-danger"
-          *ngIf="documentForm.get('categoryId').touched && documentForm.get('categoryId').hasError('required')">
-          {{'CATEGORY_NAME_IS_REQUIRED' | translate}}
-        </div>
-      </div>
-      <div class="col-sm-6">
-        <label  class="form-label">{{ 'CLIENT' | translate }}</label>
-        <ng-select formControlName="clientId" placeholder="{{'CLIENT' | translate}}">
-          <ng-option *ngFor="let client of clientStore.clients()" [value]="client.id">
-            <span> {{ client.companyName }} </span>
-          </ng-option>
-        </ng-select>
-      </div>
-      <div class="col-sm-12 m-b-10">
-        <label class="form-label">{{'DESCRIPTION' | translate}}</label>
-        <textarea formControlName="description" class="form-control">
-        </textarea>
-      </div> 
-      <div class="col-md-6">
-        <label class="form-label">{{ 'DOCUMENT_STATUS' | translate }}</label>
-        <ng-select formControlName="statusId" [searchable]="true"
-          placeholder="{{ 'NONE' | translate }}">
-          <ng-option *ngFor="let documentStatus of documentstatusStore.statusList()" [value]="documentStatus.id">
-            <span [ngStyle]="{'color': documentStatus?.colorCode}"> {{ documentStatus.name }} </span>
-          </ng-option>
-        </ng-select>
-      </div>                           
-      <div class="col-sm-6">
-        <div formArrayName="documentMetaTags"
-          *ngFor="let documentmetatag of documentMetaTagsArray.controls; let i=index">
-          <ng-container [formGroupName]="i">
-            <label class="form-label" *ngIf="i===0"> {{'META_TAGS' | translate}} </label>
-            <div class="input-group m-b-5">
-              <input (change)="onMetatagChange($event,i)" formControlName="metatag" class="form-control" type="text">
-              <button *ngIf="i===0" (click)="onAddAnotherMetaTag()" class="btn btn-success" type="button">
-                <i-feather name="Plus" class="btn-success btn-sm small-icon"></i-feather>
-              </button>
-              <button *ngIf="i!==0" (click)="onDeleteMetaTag(i)" class="btn btn-outline-danger" type="button">
-                <i-feather name="trash" class="btn-danger btn-sm small-icon"></i-feather>
-              </button>
-            </div>
-          </ng-container>
-        </div>
-      </div>                               
-      <div class="m-t-10 col-md-12">
-        <button *hasClaim="['ALL_DOCUMENTS_EDIT_DOCUMENT','ASSIGNED_DOCUMENTS_EDIT_DOCUMENT']"
-          class="btn btn-success btn-sm m-r-10" (click)="SaveDocument()" cdkFocusInitial>
-          <i-feather name="save" class="small-icon"></i-feather>
-          {{'SAVE' | translate}}</button>
-        <button type="button" class="btn btn-danger btn-sm" (click)="onDocumentCancel()">
-          <i-feather name="x-circle" class="small-icon"></i-feather>
-          {{'CANCEL' | translate}}</button>
+      <div>
+        <h4 class="mb-1 fw-bold text-white d-flex align-items-center">
+          {{'EDIT_DOCUMENT' | translate}}
+          <app-page-help-text code="ADD_DOCUMENT" class="ms-2"></app-page-help-text>
+        </h4>
+        <p class="mb-0 text-white-50 font-13">
+          Perbarui informasi metadata, kategori, klasifikasi, dan deskripsi dokumen Anda.
+        </p>
       </div>
     </div>
-  </form>
+    <button mat-icon-button class="text-white close-btn" (click)="closeDialog()" matTooltip="Tutup">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Modern Dialog Body -->
+  <div class="modern-dialog-body p-4 p-md-5">
+    <form [formGroup]="documentForm">
+      <div class="row g-4">
+        <!-- Document Name -->
+        <div class="col-sm-12">
+          <label class="form-label modern-label">{{'NAME' | translate}} <span class="text-danger">*</span></label>
+          <input formControlName="name" class="form-control modern-input" type="text" placeholder="Masukkan nama dokumen...">
+          <div class="text-danger font-12 mt-1"
+            *ngIf="documentForm.get('name').touched && documentForm.get('name').hasError('required')">
+            {{'NAME_IS_REQUIRED' | translate}}
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-6">
+          <label class="form-label modern-label">{{'CATEGORY' | translate}} <span class="text-danger">*</span></label>
+          <ng-select formControlName="categoryId" [clearable]="false" class="modern-select" placeholder="{{ 'SELECT_CATEGORY' | translate }}">
+            <ng-option *ngFor="let category of categoryStore.categories()" [value]="category.id">
+              <div class="country-item"
+                [ngStyle]="this.direction === 'rtl'? {'margin-right.px': category.deafLevel* 20} : {'margin-left.px': category.deafLevel* 20}">
+                <div *ngIf="!category.parentId">
+                  <b> {{category.name}}</b>
+                </div>
+                <div *ngIf="category.parentId">
+                  {{category.name}}
+                </div>
+              </div>
+            </ng-option>
+          </ng-select>
+          <div class="text-danger font-12 mt-1"
+            *ngIf="documentForm.get('categoryId').touched && documentForm.get('categoryId').hasError('required')">
+            {{'CATEGORY_NAME_IS_REQUIRED' | translate}}
+          </div>
+        </div>
+
+        <!-- Client -->
+        <div class="col-md-6">
+          <label class="form-label modern-label">{{ 'CLIENT' | translate }}</label>
+          <ng-select formControlName="clientId" class="modern-select" placeholder="{{'CLIENT' | translate}}">
+            <ng-option *ngFor="let client of clientStore.clients()" [value]="client.id">
+              <span> {{ client.companyName }} </span>
+            </ng-option>
+          </ng-select>
+        </div>
+
+        <!-- Description -->
+        <div class="col-sm-12">
+          <label class="form-label modern-label">{{'DESCRIPTION' | translate}}</label>
+          <textarea formControlName="description" class="form-control modern-textarea" rows="3" placeholder="Masukkan deskripsi dokumen..."></textarea>
+        </div> 
+
+        <!-- Document Status -->
+        <div class="col-md-6">
+          <label class="form-label modern-label">{{ 'DOCUMENT_STATUS' | translate }}</label>
+          <ng-select formControlName="statusId" [searchable]="true" class="modern-select"
+            placeholder="{{ 'NONE' | translate }}">
+            <ng-option *ngFor="let documentStatus of documentstatusStore.statusList()" [value]="documentStatus.id">
+              <span [ngStyle]="{'color': documentStatus?.colorCode, 'font-weight': '600'}"> {{ documentStatus.name }} </span>
+            </ng-option>
+          </ng-select>
+        </div>                           
+
+        <!-- Meta Tags -->
+        <div class="col-md-6">
+          <div formArrayName="documentMetaTags"
+            *ngFor="let documentmetatag of documentMetaTagsArray.controls; let i=index">
+            <ng-container [formGroupName]="i">
+              <label class="form-label modern-label" *ngIf="i===0">{{'META_TAGS' | translate}}</label>
+              <div class="input-group mb-2">
+                <input (change)="onMetatagChange($event,i)" formControlName="metatag" class="form-control modern-input" type="text" placeholder="Contoh: tag1, tag2...">
+                <button *ngIf="i===0" (click)="onAddAnotherMetaTag()" class="btn btn-primary d-flex align-items-center justify-content-center px-3" type="button" style="border-radius: 0 10px 10px 0;">
+                  <mat-icon style="font-size: 20px; width: 20px; height: 20px;">add</mat-icon>
+                </button>
+                <button *ngIf="i!==0" (click)="onDeleteMetaTag(i)" class="btn btn-outline-danger d-flex align-items-center justify-content-center px-3" type="button" style="border-radius: 0 10px 10px 0;">
+                  <mat-icon style="font-size: 20px; width: 20px; height: 20px;">delete</mat-icon>
+                </button>
+              </div>
+            </ng-container>
+          </div>
+        </div>                               
+      </div>
+    </form>
+  </div>
+
+  <!-- Modern Dialog Footer -->
+  <div class="modern-dialog-footer p-4 bg-light border-top d-flex align-items-center justify-content-end gap-3">
+    <button type="button" class="btn btn-light px-4 py-2 d-flex align-items-center fw-medium border text-muted rounded-pill" (click)="onDocumentCancel()">
+      <mat-icon class="me-1" style="font-size: 18px; width: 18px; height: 18px;">close</mat-icon>
+      <span>{{'CANCEL' | translate}}</span>
+    </button>
+    <button *hasClaim="['ALL_DOCUMENTS_EDIT_DOCUMENT','ASSIGNED_DOCUMENTS_EDIT_DOCUMENT']"
+      class="btn btn-primary px-4 py-2 d-flex align-items-center fw-semibold rounded-pill shadow-sm" (click)="SaveDocument()" cdkFocusInitial>
+      <mat-icon class="me-1" style="font-size: 18px; width: 18px; height: 18px;">save</mat-icon>
+      <span>{{'SAVE' | translate}}</span>
+    </button>
+  </div>
 </div>

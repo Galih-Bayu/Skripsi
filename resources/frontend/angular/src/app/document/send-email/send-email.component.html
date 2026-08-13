@@ -1,74 +1,82 @@
-<div class="d-flex">
-  <span mat-dialog-title class="dialog-title">{{'SEND_EMAIL' | translate}}
-    <app-page-help-text code="SEND_EMAIL"></app-page-help-text>
+<div class="d-flex align-items-center justify-content-between p-3 border-bottom">
+  <span mat-dialog-title class="dialog-title mb-0 d-flex align-items-center font-16 fw-bold text-dark">
+    {{'SEND_EMAIL' | translate}}
+    <app-page-help-text code="SEND_EMAIL" class="ms-2"></app-page-help-text>
   </span>
-  <button mat-icon-button class="close-button ms-auto" (click)="closeDialog()">
-    <mat-icon class="close-icon" color="warn">close</mat-icon>
+  <button mat-icon-button class="text-muted dialog-close-btn" (click)="closeDialog()">
+    <i-feather name="x" class="small-icon"></i-feather>
   </button>
 </div>
 
-<div mat-dialog-content>
+<div mat-dialog-content class="p-4">
   <form [formGroup]="emailForm">
-    <div class="card mb-0">
-      <div class="body pb-0">
-        <div class="row">
-          <div class="col-md-12 p-b-1">
-            <div class="input-group">
-              <span class="input-group-text" id="toAddress">
-                {{'TO' | translate}}
-              </span>
-              <input formControlName="toAddress" type="text" class="form-control" placeholder="{{'EMAIL' | translate}}"
-                aria-label="To" aria-describedby="toAddress">
-            </div>
-            <div class="text-danger"
-              *ngIf="emailForm.get('toAddress').touched && emailForm.get('toAddress').hasError('required')">
-              {{'TO_ADDRESS_IS_REQUIRED' | translate}}
-            </div>
-            <div class="text-danger"
-              *ngIf="emailForm.get('toAddress').touched && emailForm.get('toAddress').hasError('email')">
-              {{'EMAIL_IS_NOT_PROPER_FORMAT' | translate}}
-            </div>
+    <div class="row">
+      <div class="col-md-12 mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-light text-muted border-end-0" id="toAddress" style="border-radius: 12px 0 0 12px; border-color: #e2e8f0;">
+            <i-feather name="mail" class="small-icon" style="width: 16px; height: 16px;"></i-feather>
+          </span>
+          <input formControlName="toAddress" type="text" class="form-control modern-input border-start-0 ps-2" placeholder="{{'EMAIL' | translate}}"
+            aria-label="To" aria-describedby="toAddress" style="border-radius: 0 12px 12px 0;">
+        </div>
+        <div class="text-danger font-12 mt-1"
+          *ngIf="emailForm.get('toAddress').touched && emailForm.get('toAddress').hasError('required')">
+          {{'TO_ADDRESS_IS_REQUIRED' | translate}}
+        </div>
+        <div class="text-danger font-12 mt-1"
+          *ngIf="emailForm.get('toAddress').touched && emailForm.get('toAddress').hasError('email')">
+          {{'EMAIL_IS_NOT_PROPER_FORMAT' | translate}}
+        </div>
+      </div>
+      
+      <div class="col-md-12 mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-light text-muted border-end-0" id="subject" style="border-radius: 12px 0 0 12px; border-color: #e2e8f0;">
+            <i-feather name="tag" class="small-icon" style="width: 16px; height: 16px;"></i-feather>
+          </span>
+          <input formControlName="subject" type="text" class="form-control modern-input border-start-0 ps-2" placeholder="{{'SUBJECT' | translate}}"
+            aria-label="To" aria-describedby="subject" style="border-radius: 0 12px 12px 0;">
+        </div>
+        <div class="text-danger font-12 mt-1"
+          *ngIf="emailForm.get('subject').touched  && emailForm.get('subject').hasError('required')">
+          {{'SUBJECT_IS_REQUIRED' | translate}}
+        </div>
+      </div>
+      
+      <div class="col-md-12 mb-3">
+        <div class="form-group">
+          <label class="modern-label">
+            {{'BODY' | translate}}
+          </label>
+          <div class="NgxEditor__Wrapper border rounded-3 overflow-hidden" style="border-color: #e2e8f0 !important;">
+            <ckeditor [editor]="editor" [config]="{ toolbar: [ 'heading', '|', 'bold', 'italic' ] }"
+              formControlName="body"></ckeditor>
           </div>
-          <div class="col-md-12 pb-1">
-            <div class="input-group">
-              <span class="input-group-text" id="subject">
-                {{'SUBJECT' | translate}}
-              </span>
-              <input formControlName="subject" type="text" class="form-control" placeholder="{{'SUBJECT' | translate}}"
-                aria-label="To" aria-describedby="subject">
-            </div>
-            <div class="text-danger"
-              *ngIf="emailForm.get('subject').touched  && emailForm.get('subject').hasError('required')">
-              {{'SUBJECT_IS_REQUIRED' | translate}}
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="form-group">
-              <label class="font-weight-bold">
-                {{'BODY' | translate}}
-              </label>
-              <div class="NgxEditor__Wrapper">
-                <ckeditor [editor]="editor" [config]="{ toolbar: [ 'heading', '|', 'bold', 'italic' ] }"
-                  formControlName="body"></ckeditor>
-              </div>
-              <div class="text-danger"
-                *ngIf="emailForm.get('body').touched && emailForm.get('body').hasError('required')">
-                {{'BODY_IS_REQUIRED' | translate}}
-              </div>
-            </div>
-          </div>
-          <div class="col-md-12 p-b-1">
-            <span class="input-group-text">
-              {{'ATTACHMENT_DOCUMENT' | translate}} :: {{data?.name}}
-            </span>
-          </div>
-          <div>
-            <button (click)="sendEmail()" type="submit" class="btn btn-success">
-              <i-feather name="send" class="small-icon"></i-feather>
-              {{'SEND' | translate}}
-            </button>
+          <div class="text-danger font-12 mt-1"
+            *ngIf="emailForm.get('body').touched && emailForm.get('body').hasError('required')">
+            {{'BODY_IS_REQUIRED' | translate}}
           </div>
         </div>
+      </div>
+      
+      <div class="col-md-12 mb-4">
+        <div class="d-flex align-items-center p-3 bg-light rounded-3 border" style="border-color: #e2e8f0 !important;">
+          <i-feather name="paperclip" class="small-icon text-muted me-2"></i-feather>
+          <span class="text-dark font-14">
+            <span class="fw-semibold">{{'ATTACHMENT_DOCUMENT' | translate}} :</span> {{data?.name}}
+          </span>
+        </div>
+      </div>
+      
+      <div class="col-md-12 d-flex align-items-center gap-2">
+        <button (click)="sendEmail()" type="submit" class="btn modern-btn-primary d-flex align-items-center px-4">
+          <i-feather name="send" class="small-icon me-2"></i-feather>
+          {{'SEND' | translate}}
+        </button>
+        <button (click)="closeDialog()" type="button" class="btn modern-btn-secondary d-flex align-items-center px-4">
+          <i-feather name="x-circle" class="small-icon me-2"></i-feather>
+          {{'CANCEL' | translate}}
+        </button>
       </div>
     </div>
   </form>

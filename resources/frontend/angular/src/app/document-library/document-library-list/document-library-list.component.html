@@ -109,6 +109,11 @@
                                 <mat-icon>info</mat-icon>
                                 {{'DETAILS' | translate}}
                               </button>
+                              <button class="btn btn-light btn-sm" mat-menu-item
+                                (click)="openAiSummaryDialog(document)" type="button">
+                                <mat-icon>auto_awesome</mat-icon>
+                                AI Summarize
+                              </button>
                               <button *hasClaim="'ASSIGNED_DOCUMENTS_EDIT_DOCUMENT'" mat-menu-item
                                 class="btn btn-light btn-sm" (click)="editDocument(document)">
                                 <mat-icon>edit</mat-icon>

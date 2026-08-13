@@ -6,6 +6,7 @@ import { DashboardComponent } from './dashboard.component';
 import { MatSortModule } from '@angular/material/sort';
 import { SharedModule } from '@shared/shared.module';
 import { DocumentByCategoryChartComponent } from './document-by-category-chart/document-by-category-chart.component';
+import { HrdContractDeadlineChartComponent } from './hrd-contract-deadline-chart/hrd-contract-deadline-chart.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
@@ -20,6 +21,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   declarations: [
     DashboardComponent,
     DocumentByCategoryChartComponent,
+    HrdContractDeadlineChartComponent,
     CalenderViewComponent,
     MyWorkflowComponent
   ],

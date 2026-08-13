@@ -30,6 +30,7 @@ import { SendEmailComponent } from '../send-email/send-email.component';
 import { DocumentDeleteDialogComponent } from 'src/app/document-delete-dialog/document-delete-dialog.component';
 import { SharableLinkComponent } from '../sharable-link/sharable-link.component';
 import { DocumentShareableLink } from '@core/domain-classes/document-shareable-link';
+import { AiSummaryDialogComponent } from '../ai-summary-dialog/ai-summary-dialog.component';
 
 @Component({
   selector: 'app-document-deep-search',
@@ -300,6 +301,14 @@ export class DocumentDeepSearchComponent
       origin: 'global',
       panelClass: ['file-preview-overlay-container', 'white-background'],
       data: documentView,
+    });
+  }
+
+  openAiSummaryDialog(document: DocumentInfo) {
+    this.dialog.open(AiSummaryDialogComponent, {
+      width: '750px',
+      maxHeight: '90vh',
+      data: { document: document }
     });
   }
 

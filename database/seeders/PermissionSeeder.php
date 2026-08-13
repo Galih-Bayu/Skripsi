@@ -117,6 +117,15 @@ class PermissionSeeder extends Seeder
                     'modifiedBy' => $user->id,
                     'isDeleted' => 0
                 ], [
+                    'id' => 'c8f1a9b2-3d4e-4f5a-8b9c-123456789abc',
+                    'name' => 'View HRD Expiry Chart',
+                    'order' => 2,
+                    'pageId' => '42e44f15-8e33-423a-ad7f-17edc23d6dd3',
+                    'code' => 'DASHBOARD_VIEW_HRD_EXPIRY_CHART',
+                    'createdBy' => $user->id,
+                    'modifiedBy' => $user->id,
+                    'isDeleted' => 0
+                ], [
                     'id' => '63ed1277-1db5-4cf7-8404-3e3426cb4bc5',
                     'name' => 'View Documents',
                     'order' => 1,
@@ -467,6 +476,11 @@ class PermissionSeeder extends Seeder
                 'actionId' => '7ba630ca-a9d3-42ee-99c8-766e2231fec1',
                 'roleId' => 'f8b6ace9-a625-4397-bdf8-f34060dbd8e4',
                 'claimType' => 'DASHBOARD_VIEW_DASHBOARD'
+            ], [
+                'id' => Str::uuid(36),
+                'actionId' => 'c8f1a9b2-3d4e-4f5a-8b9c-123456789abc',
+                'roleId' => 'f8b6ace9-a625-4397-bdf8-f34060dbd8e4',
+                'claimType' => 'DASHBOARD_VIEW_HRD_EXPIRY_CHART'
             ],    [
                 'id' => Str::uuid(36),
                 'actionId' => '86ce1382-a2b1-48ed-ae81-c9908d00cf3b',

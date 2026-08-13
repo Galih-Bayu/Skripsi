@@ -326,6 +326,11 @@ class DocumentController extends Controller
         return response()->json($this->documentRepository->getDocumentByCategory());
     }
 
+    public function getContractDeadlineChartQuery()
+    {
+        return response()->json($this->documentRepository->getContractDeadlineChart());
+    }
+
     public function getDocumentbyId($id)
     {
         return response()->json($this->documentRepository->getDocumentbyId($id));

@@ -29,6 +29,7 @@ import { ToastrService } from 'ngx-toastr';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { DocumentEditComponent } from 'src/app/document/document-edit/document-edit.component';
+import { AiSummaryDialogComponent } from 'src/app/document/ai-summary-dialog/ai-summary-dialog.component';
 import { DocumentCategory } from '@core/domain-classes/document-category';
 import { DocumentPermissionListComponent } from 'src/app/document/document-permission/document-permission-list/document-permission-list.component';
 import { DocumentUploadNewVersionComponent } from 'src/app/document/document-upload-new-version/document-upload-new-version.component';
@@ -335,6 +336,14 @@ export class DocumentLibraryListComponent extends BaseComponent implements OnIni
       if (result === 'loaded') {
         this.dataSource.loadDocuments(this.documentResource);
       }
+    });
+  }
+
+  openAiSummaryDialog(document: DocumentInfo) {
+    this.dialog.open(AiSummaryDialogComponent, {
+      width: '750px',
+      maxHeight: '90vh',
+      data: { document: document }
     });
   }
 

@@ -1,12 +1,16 @@
-<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-  <div class="card">
-    <div class="header">
-      <span class="page-title">{{ "DOCUMENTS_BY_CATEGORY" | translate }}
+<div class="w-100 h-100">
+  <div class="card h-100" [ngStyle]="{'min-height': isFullWidth ? '460px' : '420px'}">
+    <div class="header d-flex align-items-center justify-content-between">
+      <span class="page-title mb-0 d-flex align-items-center">{{ "DOCUMENTS_BY_CATEGORY" | translate }}
         <app-page-help-text code="DOCUMENTS_BY_CATEGORY"></app-page-help-text>
       </span>
     </div>
-    <div class="body">
-      <ngx-charts-pie-chart [results]="single" legendTitle="{{'DOCUMENT_CATEGORIES' | translate}}" [legend]="true"
+    <div class="body pt-2 pb-3 d-flex align-items-center justify-content-center" [ngStyle]="{'height': isFullWidth ? '380px' : '330px'}">
+      <ngx-charts-pie-chart
+        [results]="single"
+        [view]="isFullWidth ? [900, 350] : [460, 300]"
+        legendTitle="{{'DOCUMENT_CATEGORIES' | translate}}"
+        [legend]="true"
         [labels]="true">
       </ngx-charts-pie-chart>
     </div>

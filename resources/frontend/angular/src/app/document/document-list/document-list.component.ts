@@ -38,6 +38,7 @@ import { DocumentUploadNewVersionComponent } from '../document-upload-new-versio
 import { DocumentVersionHistoryComponent } from '../document-version-history/document-version-history.component';
 import { DocumentService } from '../document.service';
 import { SendEmailComponent } from '../send-email/send-email.component';
+import { AiSummaryDialogComponent } from '../ai-summary-dialog/ai-summary-dialog.component';
 import { DocumentDataSource } from './document-datasource';
 import { FormControl } from '@angular/forms';
 import { DatePipe } from '@angular/common';
@@ -452,6 +453,14 @@ export class DocumentListComponent
       origin: 'global',
       panelClass: ['file-preview-overlay-container', 'white-background'],
       data: documentView,
+    });
+  }
+
+  openAiSummaryDialog(document: DocumentInfo) {
+    this.dialog.open(AiSummaryDialogComponent, {
+      width: '750px',
+      maxHeight: '90vh',
+      data: { document: document }
     });
   }
 

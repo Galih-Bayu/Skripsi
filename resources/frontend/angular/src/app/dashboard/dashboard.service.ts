@@ -19,6 +19,11 @@ export class DashboradService {
     return this.httpClient.get<DocumentByCategory[]>(url);
   }
 
+  getContractDeadlineChart(): Observable<any[]> {
+    const url = `Dashboard/GetContractDeadlineChart`;
+    return this.httpClient.get<any[]>(url);
+  }
+
   getReminders(month, year): Observable<CalenderReminderDto[] | CommonError> {
     const url = `dashboard/reminders/${month}/${year}`;
     return this.httpClient

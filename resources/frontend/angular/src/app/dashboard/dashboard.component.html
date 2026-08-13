@@ -1,7 +1,12 @@
 <section class="content">
     <div class="container-fluid">
-        <div>
-            <app-document-by-category-chart></app-document-by-category-chart>
+        <div class="row">
+            <div [ngClass]="hasHrdChartPermission ? 'col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-4' : 'col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-4'">
+                <app-document-by-category-chart [isFullWidth]="!hasHrdChartPermission" class="d-block h-100"></app-document-by-category-chart>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-4" *hasClaim="'DASHBOARD_VIEW_HRD_EXPIRY_CHART'">
+                <app-hrd-contract-deadline-chart class="d-block h-100"></app-hrd-contract-deadline-chart>
+            </div>
         </div>
          <div *hasClaim="'WORKFLOW_VIEW_MY_WORKFLOWS'">
             <app-my-workflow></app-my-workflow>

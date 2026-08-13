@@ -37,4 +37,95 @@ button, .btn, a, span, div, label, th, td, .badge, .modern-doc-badge {
   }
 }
 
-  
+
+/* ==========================================================================
+   GLOBAL THEME 2026 UI COMPONENTS
+   ========================================================================== */
+.modern-label {
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    color: #334155 !important;
+    margin-bottom: 8px !important;
+}
+
+.modern-input {
+    height: 44px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    padding: 0 16px !important;
+    font-size: 14px !important;
+    color: #1e293b !important;
+    background-color: #f8fafc !important;
+    transition: all 0.2s ease !important;
+}
+
+.modern-input:focus {
+    background-color: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+    outline: none !important;
+}
+
+.modern-input::placeholder {
+    color: #94a3b8;
+}
+
+.modern-textarea {
+    border-radius: 14px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    padding: 16px !important;
+    font-size: 14px !important;
+    color: #1e293b !important;
+    background-color: #f8fafc !important;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    line-height: 1.6;
+    transition: all 0.2s ease !important;
+}
+
+.modern-textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+    outline: none !important;
+}
+
+.modern-textarea::placeholder {
+    color: #94a3b8;
+    font-family: inherit;
+}
+
+.modern-btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    height: 44px;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3) !important;
+    transition: all 0.25s ease !important;
+}
+
+.modern-btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45) !important;
+    color: white !important;
+}
+
+.modern-btn-secondary {
+    background: #fff5f5 !important; /* Faint red background */
+    color: #f43f5e !important; /* Rose/Red text */
+    border: 1.5px solid #ffe4e6 !important; /* Soft red border */
+    border-radius: 12px !important;
+    height: 44px;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+.modern-btn-secondary:hover {
+    background: #ffe4e6 !important; /* Slightly darker red bg on hover */
+    color: #e11d48 !important; /* Darker red text on hover */
+    border-color: #fecdd3 !important; /* Darker red border on hover */
+    transform: translateY(-1px);
+}

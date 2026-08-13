@@ -57,7 +57,7 @@ class Users extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims()
     {
         return [
-
+            'userId' => $this->id,
             // 'picture'         => $this->getPicture(),
             // 'confirmed'       => $this->confirmed,
             // 'registered_at'   => $this->created_at->toIso8601String(),
